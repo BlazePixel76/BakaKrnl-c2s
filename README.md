@@ -32,9 +32,14 @@ automates the process.
 
 ## Downloads
 
-Flashable `.tar` builds are on the [Releases](../../releases) tab of this repo.
-For The BakaSU Manager Download Here [BakaSU Manager APK](https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main)
-(Make Sure You Click On The manager-release .zip and download it and extract and then For APK Use the arm64-v8a Version And Install it And Volla Your done.
+| ROM | Release |
+|---|---|
+| LineageOS 24.0 | [v1.0.0](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/v1.0.0) |
+| PixelOS 17 (build 20261122) | [4.2.0-rc3-pixelos-20261122](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/4.2.0-rc3-pixelos-20261122) |
+
+Pick the release that matches your ROM. PixelOS zips only work on the build they're named for. Keep a stock boot backup before flashing.
+
+**BakaSU Manager:** get it from [nightly.link](https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main), download the `manager-release` zip, extract it and install the `arm64-v8a` APK.
 
 ## Building it yourself
 
