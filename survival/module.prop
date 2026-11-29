@@ -1,0 +1,6 @@
+id=bakakrnl_survival
+name=BakaKrnl OTA Survival
+version=v1.0
+versionCode=3
+author=BlazePixel76
+description=Snapshots BakaKrnl boot.img on install; a post-boot service restores it if an OTA reverts the kernel to stock, and keeps the backup in sync when you update BakaKrnl. Also installs a secondary addon.d script.

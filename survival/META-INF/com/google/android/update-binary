@@ -1,0 +1,58 @@
+#!/sbin/sh
+#################
+# Initialization
+#################
+umask 022
+
+OUTFD=$2
+ZIPFILE=$3
+
+mount /data 2>/dev/null
+
+[ -z $OUTFD ] && OUTFD=$(ps | grep -v grep | grep update_binary | awk '{print $1}') 2>/dev/null
+[ -z $OUTFD ] && OUTFD=$(ps -A 2>/dev/null | grep -v grep | grep update_binary | awk '{print $2}') 2>/dev/null
+
+ui_print() { echo -n -e "ui_print $1\n" >&$OUTFD; echo -n -e "ui_print\n" >&$OUTFD; }
+
+require_new_magisk() {
+  ui_print "*******************************"
+  ui_print " Please install this module    "
+  ui_print " via KernelSU / BakaSU manager "
+  ui_print "*******************************"
+  exit 1
+}
+
+[ -z $MAGISK_VER_CODE ] && [ -z $KSU ] && require_new_magisk
+
+mkdir -p /data/bakakrnl 2>/dev/null
+
+##########################################################
+# Extract the module files
+##########################################################
+rm -rf /data/adb/modules/bakakrnl_survival 2>/dev/null
+MODPATH=/data/adb/modules_update/bakakrnl_survival
+mkdir -p $MODPATH
+cd $MODPATH
+
+unzip -o "$ZIPFILE" -x 'META-INF/*' -d $MODPATH >&2
+
+set_perm_recursive() {
+  find $1 -type d 2>/dev/null | while read dir; do chmod 755 "$dir"; chown root:root "$dir"; done
+  find $1 -type f 2>/dev/null | while read file; do chmod 644 "$file"; chown root:root "$file"; done
+}
+set_perm_recursive $MODPATH
+chmod 755 $MODPATH/addon.d/70-bakakrnl.sh 2>/dev/null
+chmod 755 $MODPATH/service.sh 2>/dev/null
+
+##########################################################
+# Run the module's own install logic
+##########################################################
+if [ -f "$MODPATH/customize.sh" ]; then
+  chmod 755 "$MODPATH/customize.sh"
+  sh "$MODPATH/customize.sh"
+fi
+
+touch "$MODPATH/update"
+
+ui_print "- Done"
+exit 0
