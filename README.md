@@ -26,8 +26,7 @@ You can't build from this repo alone. The fork above is the actual kernel, this 
 
 | ROM | Release |
 |---|---|
-| LineageOS 24.0 | [v1.0.0](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/v1.0.0) |
-| PixelOS 17 (build 20261122) | [4.2.0-rc3-pixelos-20261122](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/4.2.0-rc3-pixelos-20261122) |
+| LineageOS 24.0 & PixelOS 17 | [v1.1.0]([https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/v1.0.0](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/latest)) |
 
 Get the one that matches your ROM. PixelOS zips only work on the ROM build in the name, so reflash the matching one after every ROM update. Back up your stock boot first.
 
