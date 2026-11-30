@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="BakaKrnl" width="100%"></p>
+
 # BakaKrnl-c2s
 
 Build scripts, config and manual hook patches for running [BakaSU](https://github.com/Baka-SU/BakaSU) (formerly ReSukiSU) on the Galaxy Note 20 Ultra 5G (SM-N986B, `c2s`). Works on LineageOS 24 and PixelOS 17 (both Android 17).
