@@ -2,9 +2,9 @@
 
 # BakaKrnl-c2s
 
-Build scripts, config and manual hook patches for running [BakaSU](https://github.com/Baka-SU/BakaSU) (formerly ReSukiSU) on the Galaxy Note 20 Ultra 5G (SM-N986B, `c2s`). Works on LineageOS 24 and PixelOS 17 (both Android 17).
+Build scripts, config and manual hook patches for running [BakaSU](https://github.com/Baka-SU/BakaSU) (formerly ReSukiSU) on the Galaxy Note 20 Ultra (SM-N986B `c2s` and SM-N985F `c2slte`). Works on LineageOS 24 and PixelOS 17 (both Android 17).
 
-Kernel source: https://github.com/BlazePixel76/android_kernel_samsung_universal9830 (branch `resukisu`, tag `v1.0.0-c2s`)
+Kernel source: https://github.com/BlazePixel76/android_kernel_samsung_universal9830 (branch `resukisu`, tag `v1.0.0-c2s`; SuSFS builds are on branch `susfs`)
 
 You can't build from this repo alone. The fork above is the actual kernel, this repo just has the patches and scripts I use for it.
 
@@ -13,22 +13,31 @@ You can't build from this repo alone. The fork above is the actual kernel, this 
 - Linux 4.19.325 (non-GKI), LineageOS universal9830 kernel
 - BakaSU v4.2.0-rc3 with manual hooks (kprobes don't work on non-GKI 4.19)
 - Hooked by hand: `execveat`, `faccessat`, `stat`/`newfstat`/`fstat64`, `sys_reboot`. The rest goes through LSM/input hooks.
-- No SUSFS or root hiding, just root.
+- Stable builds have no root hiding, just root.
+- **SuSFS beta:** SuSFS v2.4.0 built in, using BakaSU's SuSFS inline hooks instead of the manual ones. Manage it from the SuSFS section in the BakaSU Manager.
 
 ## Files
 
+- `anykernel/`: AnyKernel3 template, one zip for every supported ROM and both variants
 - `config/bakakrnl.fragment`: Kconfig fragment (KSU manual hook, kernel name)
 - `patches/0001-resukisu-manual-hooks.patch`: the hooks, as a diff against the LineageOS commit in the patch header
 - `scripts/build.sh`: builds the kernel with clang
-- `scripts/pack.sh`: repacks boot.img and makes an Odin tar
+- `scripts/pack.sh`: repacks a LineageOS boot.img and makes an Odin tar
+- `scripts/pack-pixelos.sh`: same for PixelOS
+- `survival/`: source of the Survival module
 
 ## Downloads
 
-| ROM | Release |
+| Build | Release |
 |---|---|
-| LineageOS 24.0 & PixelOS 17 | [v1.1.0](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/latest) |
+| LineageOS 24.0 & PixelOS 17 | [v1.1.0](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/v1.1.0) |
+| SuSFS Beta 1 (AnyKernel3) | [susfs-beta1](https://github.com/BlazePixel76/BakaKrnl-c2s/releases/tag/susfs-beta1) |
 
-Get the one that matches your ROM. PixelOS zips only work on the ROM build in the name, so reflash the matching one after every ROM update. Back up your stock boot first.
+v1.1.0: get the one that matches your ROM. PixelOS zips only work on the ROM build in the name, so reflash the matching one after every ROM update.
+
+SuSFS beta: one AnyKernel3 zip for both ROMs, 5G and 4G. It keeps your ROM's ramdisk and only swaps the kernel. Only tested on PixelOS 5G so far.
+
+Back up your boot first either way.
 
 BakaSU Manager: grab the `manager-release` zip from [nightly.link](https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main), extract it and install the arm64-v8a APK.
 
@@ -36,16 +45,20 @@ BakaSU Manager: grab the `manager-release` zip from [nightly.link](https://night
 
 1. Clone the kernel: `git clone --recurse-submodules -b resukisu https://github.com/BlazePixel76/android_kernel_samsung_universal9830`
    The patches are already in there. You only need this repo if you're rebasing onto a newer LineageOS commit.
+   For SuSFS use `-b susfs` instead and enable the `KSU_SUSFS` options in your config (they replace `KSU_MANUAL_HOOK`).
 2. Starting from a clean LineageOS checkout instead? Apply `patches/0001-resukisu-manual-hooks.patch`.
 3. Merge `config/bakakrnl.fragment` into your defconfig.
-4. Run `scripts/build.sh`, then `scripts/pack.sh <name>`.
-5. Flash `<name>.tar` with Odin (AP). Keep a stock boot.img backup.
+4. Run `scripts/build.sh`, then `scripts/pack.sh <name>` (or `pack-pixelos.sh`).
+5. Flash `<name>.tar` with Odin (AP), or put the Image in `anykernel/` and zip it. Keep a stock boot.img backup.
 
 ## Credits
 
 - [LineageOS](https://github.com/lineageos) for the universal9830 kernel
 - [weishu](https://github.com/tiann) and KernelSU, which all of this is based on
 - [Baka-SU](https://github.com/Baka-SU/BakaSU) for the KernelSU fork and manual hooks
+- [simonpunk](https://gitlab.com/simonpunk/susfs4ksu) for SuSFS
+- [JackA1ltman](https://github.com/JackA1ltman/NonGKI_Kernel_Build_2nd) for the 4.19 SuSFS patch and inline hook script
+- [osm0sis](https://github.com/osm0sis/AnyKernel3) for AnyKernel3
 
 ## License
 
