@@ -1,5 +1,17 @@
 <p align="center"><img src="assets/banner.png" alt="BakaKrnl" width="100%"></p>
 
+> [!WARNING]
+> **This project is archived.**
+> My N20U is dead, so BakaKrnl is no longer maintained. V1.2.0 won't be released.
+>
+> - Last release: **V1.1.0** (plus the SuSFS beta), works on PixelOS 20261128 and LineageOS
+> - Source stays here if anyone wants to fork it
+
+> [!CAUTION]
+> **Don't use the Survival module.**
+> It restores a full old boot image after ROM updates, which can leave the phone stuck on the Samsung logo.
+> If you have it installed, uninstall it before updating your ROM.
+
 # BakaKrnl-c2s
 
 Build scripts, config and manual hook patches for running [BakaSU](https://github.com/Baka-SU/BakaSU) (formerly ReSukiSU) on the Galaxy Note 20 Ultra (SM-N986B `c2s` and SM-N985F `c2slte`). Works on LineageOS 24 and PixelOS 17 (both Android 17).
